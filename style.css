@@ -183,3 +183,13 @@ section + section { border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* 看細節 */
+.more{margin-top:1.25rem;border:1px solid color-mix(in oklab,currentColor 15%,transparent);border-radius:16px;padding:0 1rem}
+.more>summary{cursor:pointer;list-style:none;padding:.9rem 0;font-weight:600;color:#6a5af9;display:flex;align-items:center;gap:.4rem}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"＋";margin-left:auto}
+.more[open]>summary::after{content:"－"}
+.more[open]{padding-bottom:1rem}
+.more .facts{margin-top:0}
+.more .demo-title{margin-top:1rem}
