@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Roger 的作品集</title>
+<meta name="description" content="Roger 用 AI 做過的東西，以及用到的工具。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top">Roger</a>
+    <nav class="nav" aria-label="頁面導覽">
+      <a href="#work-money">記帳本</a>
+      <a href="#work-bot">客服機器人</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">作品集</span>
+    <h1>Roger 做過的東西</h1>
+  </div>
+</section>
+
+<section id="work-money">
+  <div class="wrap work">
+    <div class="intro">
+      <span class="work-tag">作品一・每天都在用</span>
+      <h2>豬豬記帳本</h2>
+      <p>自己和家人每天在用的記帳網頁，打開就知道這個月還能花多少，還有會看帳的 AI 小幫手。</p>
+      <p class="note">畫面為示意，數字是假資料。</p>
+    </div>
+
+    <div class="shots" role="group" aria-label="記帳本示意畫面（假資料）">
+      <figure class="shot">
+        <div class="phone"><div class="screen" role="img" aria-label="示意：首頁顯示這個月還能花 18,260 元">
+          <div class="bar"><span>💰 豬豬記帳本</span><small>示意</small></div>
+          <div class="a-hero">
+            <div class="hi">早安・11 月帳期（11/25～12/24）</div>
+            <div class="big">$18,260</div>
+            <div class="sub">這個月還能花（已花 $4,240）</div>
+            <div class="pills"><span>📅 離發薪還有 18 天</span><span>💡 每天可花 $1,014</span><span>🔥 連續 9 天</span></div>
+          </div>
+          <div class="a-card">
+            <h4>最近記的</h4>
+            <div class="row"><span class="l">🍱 午餐<small>今天</small></span><b>$95</b></div>
+            <div class="row"><span class="l">☕ 咖啡<small>今天</small></span><b>$120</b></div>
+            <div class="row"><span class="l">🛒 超市<small>昨天</small></span><b>$680</b></div>
+            <div class="row"><span class="l">🚇 捷運<small>昨天</small></span><b>$35</b></div>
+          </div>
+        </div></div>
+        <figcaption>首頁：一眼看到還能花多少</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="phone"><div class="screen" role="img" aria-label="示意：和 AI 小幫手小豬對話，問能不能買鍵盤">
+          <div class="bar"><span>🐷 小豬</span><small>示意</small></div>
+          <div class="chat">
+            <div class="msg me">這個月還能買 $3,000 的鍵盤嗎？</div>
+            <div class="msg bot"><small>小豬</small>可以喔！這個月還能花 $18,260，買完還剩 $15,260，離發薪還有 18 天，每天大約可以花 $848。</div>
+            <div class="msg me">那我吃飯的預算還夠嗎？</div>
+            <div class="msg bot"><small>小豬</small>吃飯這個月已經花 $3,120，照這個速度到發薪前大約會用到 $5,400，還在你設的 $6,000 以內，夠用。</div>
+          </div>
+        </div></div>
+        <figcaption>小豬：用講的問，照你的帳回答</figcaption>
+      </figure>
+    </div>
+    <p class="tech">工具：Claude Code、Node.js、Supabase、Render、Claude API</p>
+  </div>
+</section>
+
+<section id="work-bot">
+  <div class="wrap work">
+    <div class="intro">
+      <span class="work-tag">作品二・內部測試中</span>
+      <h2>LINE AI 客服機器人</h2>
+      <p>LINE 上的 AI 客服：常見問題自動回答，答不了的整理好轉給真人。目前內部測試中。</p>
+      <p class="note">對話為自己編的示意。</p>
+    </div>
+
+
+    <div class="demo-wrap">
+      <div class="demo">
+        <div class="phone"><div class="screen" role="img" aria-label="示意對話：客人問營業時間並查詢訂單">
+          <div class="chat">
+            <div class="msg me">請問你們週末有開嗎？</div>
+            <div class="msg bot"><small>客服機器人</small>有的！週六、週日都是 10:00～18:00 營業。</div>
+            <div class="msg me">我想查訂單</div>
+            <div class="msg bot"><small>客服機器人</small>好的，請告訴我訂單編號。</div>
+            <div class="msg me">A-10086</div>
+            <div class="msg bot"><small>客服機器人</small>查到了：訂單 A-10086 已出貨，預計 2 天內送達。</div>
+          </div>
+          <p class="caption">自己編的示意對話，不是真實客人的紀錄</p>
+        </div></div>
+      </div>
+
+    </div>
+    <p class="tech">工具：Claude Code、Google Apps Script、Google 試算表、LINE Messaging API、Claude API</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="box">
+      <h2>聯絡</h2>
+      <span class="email">〔接案 Email 待填〕</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">Roger 的作品集</div>
+</footer>
+
+</body>
+</html>
