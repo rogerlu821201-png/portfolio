@@ -40,44 +40,12 @@ img, svg { max-width: 100%; }
 a { color: var(--brand); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
 
-.wrap { width: min(100% - 2 * var(--gutter), 68rem); margin-inline: auto; }
 
 h1, h2, h3 { line-height: 1.3; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(1.9rem, 1.2rem + 3.6vw, 3.2rem); letter-spacing: 0.01em; }
 h2 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.1rem); }
 h3 { font-size: 1.15rem; }
 p { margin: 0; text-wrap: pretty; }
-
-/* 頂部 */
-.site-head { padding-block: 16px; }
-.site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
-.brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
-.nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.nav a { color: var(--muted); text-decoration: none; padding: 6px 2px; font-size: 0.95rem; }
-.nav a:hover { color: var(--brand); text-decoration: underline; }
-
-/* 首屏 */
-.hero { padding-block: clamp(32px, 7vw, 80px) clamp(40px, 8vw, 88px); }
-.hero .eyebrow { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); color: var(--brand); font-weight: 600; font-size: 0.9rem; margin-bottom: 16px; }
-.hero h1 span { color: var(--brand); }
-.hero .lead { margin-top: 20px; font-size: clamp(1.05rem, 1rem + 0.5vw, 1.25rem); color: var(--muted); max-width: 40rem; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--brand); }
-.btn.primary { background: var(--brand); color: var(--brand-ink); }
-.btn.ghost { color: var(--brand); background: transparent; }
-.btn:hover { filter: brightness(1.06); }
-
-/* 區塊 */
-section { padding-block: clamp(36px, 6vw, 72px); }
-section + section { border-top: 1px solid var(--line); }
-.sec-head { max-width: 42rem; margin-bottom: 28px; }
-.sec-head p { margin-top: 12px; color: var(--muted); }
-
-.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-.card h3 { margin-bottom: 8px; }
-.card p { color: var(--muted); }
-.card .num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); color: var(--brand); font-weight: 800; margin-bottom: 12px; }
 
 /* 作品 */
 .work { display: grid; gap: 28px; }
@@ -86,7 +54,7 @@ section + section { border-top: 1px solid var(--line); }
 .work .intro p { margin-top: 14px; color: var(--muted); }
 .work .intro p:first-of-type { color: var(--ink); font-size: 1.08rem; }
 
-.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr; }
 .facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
 .facts b { display: block; margin-bottom: 2px; }
 .facts span { color: var(--muted); font-size: 0.95rem; }
@@ -101,7 +69,7 @@ section + section { border-top: 1px solid var(--line); }
 .note { background: var(--note-bg); color: var(--note-ink); border-radius: 12px; padding: 10px 14px; font-size: 0.9rem; }
 
 /* 示意畫面：手機外框 */
-.shots { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); justify-items: center; }
+.shots { display: grid; gap: 28px 20px; grid-template-columns: 1fr; justify-items: center; }
 .shot { width: 100%; max-width: 19rem; margin: 0; }
 .shot figcaption { margin-top: 10px; font-size: 0.9rem; color: var(--muted); text-align: center; }
 .phone { border: 6px solid light-dark(#2a2640, #4a4468); border-radius: 30px; overflow: hidden; background: var(--a-bg); box-shadow: var(--shadow); }
@@ -155,34 +123,11 @@ section + section { border-top: 1px solid var(--line); }
 .msg.bot { align-self: flex-start; background: var(--a-card); color: var(--a-ink); border-bottom-left-radius: 4px; box-shadow: 0 2px 8px rgb(80 60 200 / 0.08); }
 .msg.bot ul { margin: 6px 0 0; padding-left: 1.2em; }
 
-.demo-wrap { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); align-items: start; }
+.demo-wrap { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
 .demo { --bot-bg: light-dark(#eef4f0, #1c2622); }
 .demo .screen { min-height: 0; }
 .demo .screen .caption { text-align: center; font-size: 0.78rem; color: var(--a-muted); }
 .demo-title { margin: 0 0 8px; font-size: 1rem; }
-
-/* 流程（客服機器人做法） */
-.flow { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); counter-reset: step; }
-.flow li { list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-.flow li b { display: block; margin-bottom: 4px; }
-.flow li span { color: var(--muted); font-size: 0.95rem; }
-.flow { padding: 0; margin: 0; }
-
-.lessons { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
-.lessons li { padding-left: 4px; }
-.lessons li::marker { color: var(--brand); }
-
-/* 聯絡 */
-.contact { text-align: center; }
-.contact .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 5vw, 48px); box-shadow: var(--shadow); max-width: 40rem; margin-inline: auto; }
-.contact p { margin-top: 12px; color: var(--muted); }
-.email { display: inline-block; margin-top: 18px; font-size: 1.15rem; font-weight: 800; padding: 10px 18px; border-radius: 12px; background: var(--surface-2); color: var(--brand); text-decoration: none; }
-
-.site-foot { padding-block: 32px 48px; color: var(--muted); font-size: 0.9rem; text-align: center; border-top: 1px solid var(--line); }
-
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
 
 /* 看細節 */
 .more{margin-top:1.25rem;border:1px solid color-mix(in oklab,currentColor 15%,transparent);border-radius:16px;padding:0 1rem}
@@ -193,3 +138,47 @@ section + section { border-top: 1px solid var(--line); }
 .more[open]{padding-bottom:1rem}
 .more .facts{margin-top:0}
 .more .demo-title{margin-top:1rem}
+
+/* 名片 */
+body { min-height: 100dvh; display: grid; place-items: center; padding: 12px; }
+.card { width: min(100%, 26.5rem); height: min(100dvh - 24px, 54rem); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); overflow: hidden; }
+.card-head { flex: none; text-align: center; padding: 20px 16px 14px; border-bottom: 1px solid var(--line); }
+.avatar { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #6a5af9, #d94b8c); color: #fff; font-size: 1.9rem; font-weight: 800; line-height: 1; }
+.card-head h1 { font-size: 1.4rem; }
+.card-head p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+
+.carousel { flex: 1; min-height: 0; display: grid; grid-template-columns: 100%; position: relative; }
+.track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x pan-y; min-height: 0; }
+.track::-webkit-scrollbar { display: none; }
+.track:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; overflow-y: auto; overscroll-behavior-y: contain; padding: 18px 18px 20px; }
+.slide .work { gap: 20px; }
+.slide h2 { font-size: 1.35rem; }
+.lead { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+.menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.menu a { display: block; text-decoration: none; color: var(--ink); background: var(--surface-2); border-radius: 16px; padding: 12px 16px; }
+.menu a:hover { outline: 2px solid var(--brand); }
+.menu b { display: block; color: var(--brand); }
+.menu span { color: var(--muted); font-size: 0.95rem; }
+.contact { text-align: center; padding-block: 24px; }
+.email { display: inline-block; margin-top: 14px; font-size: 1.05rem; font-weight: 800; padding: 10px 16px; border-radius: 12px; background: var(--surface-2); color: var(--brand); text-decoration: none; }
+
+.arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--brand); font-size: 1.4rem; line-height: 1; cursor: pointer; display: none; place-items: center; padding: 0 0 3px; touch-action: manipulation; box-shadow: var(--shadow); }
+.arrow:disabled { opacity: 0.35; cursor: default; }
+.arrow:not(:disabled):hover { background: var(--surface-2); }
+.prev { left: 6px; } .next { right: 6px; }
+@media (hover: hover) and (pointer: fine) {
+  .arrow { display: grid; }
+  .slide { padding-inline: 50px; }
+}
+
+.card-foot { flex: none; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 16px 12px; border-top: 1px solid var(--line); }
+.dots { display: flex; gap: 2px; }
+.dots button { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; touch-action: manipulation; }
+.dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--brand); transition: width .2s; }
+.dots button[aria-current="true"]::before { width: 22px; border-radius: 6px; background: var(--brand); }
+.dots button:focus-visible { outline: 3px solid var(--brand); outline-offset: 0; border-radius: 6px; }
+.count { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
+@media (max-width: 440px) { body { padding: 0; } .card { width: 100%; height: 100dvh; border-radius: 0; border: 0; } }

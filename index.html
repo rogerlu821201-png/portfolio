@@ -11,28 +11,28 @@
 </head>
 <body>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="#top">Roger</a>
-    <nav class="nav" aria-label="頁面導覽">
-      <a href="#work-money">記帳本</a>
-      <a href="#work-bot">客服機器人</a>
-      <a href="#contact">聯絡</a>
-    </nav>
-  </div>
-</header>
+<main class="card">
+  <header class="card-head">
+    <div class="avatar" aria-hidden="true">R</div>
+    <h1>Roger</h1>
+    <p>用 AI 做實用小工具</p>
+  </header>
 
-<main id="top">
-
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">作品集</span>
-    <h1>Roger 做過的東西</h1>
-  </div>
-</section>
-
-<section id="work-money">
-  <div class="wrap work">
+  <section class="carousel" aria-roledescription="carousel" aria-label="作品集名片">
+    <button type="button" class="arrow prev" data-direction="previous" aria-label="上一頁">‹</button>
+    <div class="track" tabindex="0" role="group" aria-label="頁面">
+    <div class="slide" id="p-list" role="group" aria-roledescription="slide" aria-label="第 1 頁，共 4 頁：介紹" data-name="介紹">
+      <div class="work">
+        <p class="lead">用 AI 做實用小工具</p>
+        <h2>作品一覽</h2>
+        <ul class="menu">
+          <li><a href="#p-money"><b>豬豬記帳本</b><span>自己和家人每天在用的記帳網頁</span></a></li>
+          <li><a href="#p-bot"><b>LINE AI 客服機器人</b><span>LINE 上的 AI 客服</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide" id="p-money" role="group" aria-roledescription="slide" aria-label="第 2 頁，共 4 頁：豬豬記帳本" data-name="豬豬記帳本">
+      <div class="work">
     <div class="intro">
       <span class="work-tag">作品一・每天都在用</span>
       <h2>豬豬記帳本</h2>
@@ -135,11 +135,10 @@
     </details>
 
     <p class="tech">工具：Claude Code、Node.js、Supabase、Render、Claude API</p>
-  </div>
-</section>
-
-<section id="work-bot">
-  <div class="wrap work">
+      </div>
+    </div>
+    <div class="slide" id="p-bot" role="group" aria-roledescription="slide" aria-label="第 3 頁，共 4 頁：LINE AI 客服機器人" data-name="LINE AI 客服機器人">
+      <div class="work">
     <div class="intro">
       <span class="work-tag">作品二・內部測試中</span>
       <h2>LINE AI 客服機器人</h2>
@@ -191,23 +190,93 @@
     </details>
 
     <p class="tech">工具：Claude Code、Google Apps Script、Google 試算表、LINE Messaging API、Claude API</p>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="box">
-      <h2>聯絡</h2>
-      <a class="email" href="mailto:rogerlu821201@gmail.com">rogerlu821201@gmail.com</a>
+      </div>
     </div>
-  </div>
-</section>
+    <div class="slide" id="p-contact" role="group" aria-roledescription="slide" aria-label="第 4 頁，共 4 頁：聯絡" data-name="聯絡">
+      <div class="work contact">
+        <h2>聯絡</h2>
+        <a class="email" href="mailto:rogerlu821201@gmail.com">rogerlu821201@gmail.com</a>
+      </div>
+    </div>
+    </div>
+    <button type="button" class="arrow next" data-direction="next" aria-label="下一頁">›</button>
+  </section>
 
+  <footer class="card-foot">
+    <nav class="dots" aria-label="選擇頁面"></nav>
+    <span class="count" aria-hidden="true"><span id="cur">1</span>/4</span>
+  </footer>
+  <p class="sr-only" role="status" aria-live="polite" id="status"></p>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">Roger 的作品集</div>
-</footer>
+<script type="module">
+const track = document.querySelector('.track');
+const slides = [...track.children];
+const dotsBox = document.querySelector('.dots');
+const prev = document.querySelector('.prev');
+const next = document.querySelector('.next');
+const cur = document.getElementById('cur');
+const status = document.getElementById('status');
+const total = slides.length;
+const dots = slides.map((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', `第 ${i + 1} 頁：${s.dataset.name}`);
+  b.addEventListener('click', () => go(i));
+  dotsBox.append(b);
+  return b;
+});
+
+let active = -1, pending = null, settledAt = 0, timer;
+const nearest = () => Math.round(track.scrollLeft / track.clientWidth);
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function mark(i) {
+  if (i === active) return;
+  active = i;
+  dots.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+  cur.textContent = i + 1;
+}
+function buttons(i) {
+  const lost = document.activeElement;
+  prev.disabled = i === 0;
+  next.disabled = i === total - 1;
+  if (lost === prev && prev.disabled) next.focus();
+  if (lost === next && next.disabled) prev.focus();
+}
+function go(i) {
+  i = Math.max(0, Math.min(total - 1, i));
+  pending = i;
+  mark(i);
+  track.scrollTo({ left: i * track.clientWidth, behavior: reduce() ? 'instant' : 'smooth' });
+}
+function settle() {
+  const i = nearest();
+  pending = null;
+  mark(i);
+  buttons(i);
+  if (i !== settledAt) { settledAt = i; status.textContent = `第 ${i + 1} 頁，共 ${total} 頁：${slides[i].dataset.name}`; }
+}
+let raf = 0;
+track.addEventListener('scroll', () => {
+  if (pending === null && !raf) raf = requestAnimationFrame(() => { raf = 0; mark(nearest()); });
+  if (!('onscrollend' in window)) { clearTimeout(timer); timer = setTimeout(settle, 120); }
+}, { passive: true });
+track.addEventListener('scrollend', settle);
+prev.addEventListener('click', () => go((pending ?? nearest()) - 1));
+next.addEventListener('click', () => go((pending ?? nearest()) + 1));
+document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  go(slides.findIndex(s => '#' + s.id === a.getAttribute('href')));
+}));
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go((pending ?? nearest()) - 1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); go((pending ?? nearest()) + 1); }
+});
+addEventListener('resize', () => track.scrollTo({ left: nearest() * track.clientWidth, behavior: 'instant' }));
+mark(0); buttons(0); settledAt = 0;
+</script>
 
 </body>
 </html>

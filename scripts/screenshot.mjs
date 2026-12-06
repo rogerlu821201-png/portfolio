@@ -27,20 +27,29 @@ ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && 
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 
 const url = pathToFileURL(path.join(root, 'index.html')).href;
-const sizes = { 手機390: 390, 桌機1280: 1280 };
-for (const [name, width] of Object.entries(sizes)) {
+const outDir = process.env.SHOT_OUT ? path.resolve(process.env.SHOT_OUT) : out;
+mkdirSync(outDir, { recursive: true });
+const ev = async expression => (await send('Runtime.evaluate', { expression, returnByValue: true })).result.result.value;
+const sizes = { 手機390: [390, 844], 桌機1280: [1280, 900] };
+const pages = ['介紹', '記帳本', '客服機器人', '聯絡'];
+for (const [name, [width, height]] of Object.entries(sizes)) {
   for (const scheme of ['light', 'dark']) {
-    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
     await send('Page.navigate', { url });
     await sleep(800);
-    const m = (await send('Page.getLayoutMetrics')).result;
-    const h = Math.ceil(m.cssContentSize.height);
-    const sw = (await send('Runtime.evaluate', { expression: 'document.documentElement.scrollWidth' })).result.result.value;
-    console.log(name, scheme, 'scrollWidth', sw, 'height', h);
-    await send('Emulation.setDeviceMetricsOverride', { width, height: h, deviceScaleFactor: 1, mobile: width < 600 });
-    const shot = (await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true })).result.data;
-    writeFileSync(path.join(out, `${name}_${scheme === 'light' ? '淺色' : '深色'}.png`), Buffer.from(shot, 'base64'));
+    for (let i = 0; i < 4; i++) {
+      for (const open of (i === 1 || i === 2 ? [false, true] : [false])) {
+        await ev(`(()=>{const t=document.querySelector('.track');t.style.scrollBehavior='auto';t.scrollTo({left:${i}*t.clientWidth,behavior:'instant'});document.querySelectorAll('.slide').forEach(s=>s.scrollTop=0);document.querySelectorAll('details.more').forEach(d=>d.open=${open});})()`);
+        await sleep(450);
+        if (open) await ev(`document.querySelectorAll('.slide')[${i}].scrollTop=99999`);
+        if (open) await sleep(200);
+        const info = await ev(`JSON.stringify({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,cur:document.getElementById('cur').textContent,cardH:document.querySelector('.card').offsetHeight,slideOver:(()=>{const s=document.querySelectorAll('.slide')[${i}];return s.scrollWidth-s.clientWidth})()})`);
+        console.log(name, scheme, pages[i], open ? '展開' : '', info);
+        const shot = (await send('Page.captureScreenshot', { format: 'png' })).result.data;
+        writeFileSync(path.join(outDir, `${name}_${scheme === 'light' ? '淺色' : '深色'}_${i + 1}${pages[i]}${open ? '_展開' : ''}.png`), Buffer.from(shot, 'base64'));
+      }
+    }
   }
 }
 ws.close(); proc.kill();
