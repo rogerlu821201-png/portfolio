@@ -1,6 +1,6 @@
 # Roger 的作品集網頁
 
-純 HTML＋CSS，沒有框架、沒有外部資源。直接用瀏覽器打開 `index.html` 就能看。
+純 HTML＋CSS，沒有框架；唯一的外部資源是 Google Fonts 的 Noto Sans TC 字型（離線時退回系統字型）。直接用瀏覽器打開 `index.html` 就能看。
 
 ## 聯絡 Email
 
