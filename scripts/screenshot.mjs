@@ -26,7 +26,7 @@ let id = 0; const pending = new Map();
 ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 
-const url = pathToFileURL(path.join(root, 'index.html')).href;
+const url = pathToFileURL(path.join(root, 'v1.html')).href;
 const outDir = process.env.SHOT_OUT ? path.resolve(process.env.SHOT_OUT) : out;
 mkdirSync(outDir, { recursive: true });
 const ev = async expression => (await send('Runtime.evaluate', { expression, returnByValue: true })).result.result.value;

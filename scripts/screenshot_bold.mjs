@@ -18,7 +18,7 @@ let id = 0; const pending = new Map();
 ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async expression => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.result.value;
-const url = pathToFileURL(path.join(root, 'bold.html')).href;
+const url = pathToFileURL(path.join(root, 'index.html')).href;
 const sizes = { 手機390: [390, 844, true], 桌機1280: [1280, 800, false], 桌機1440: [1440, 900, false] };
 for (const [name, [w, h, mobile]] of Object.entries(sizes)) {
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });

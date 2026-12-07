@@ -1,10 +1,10 @@
 # Roger 的作品集網頁
 
-純 HTML＋CSS，沒有框架；唯一的外部資源是 Google Fonts 的 Noto Sans TC 字型（離線時退回系統字型）。直接用瀏覽器打開 `index.html` 就能看。
+純 HTML＋CSS，沒有框架；外部資源只有 Google Fonts（Archivo Black、Noto Sans TC，離線時退回系統字型）。主頁 `index.html`＋`bold.css`（12-07 大膽版，橘紅配奶白）；舊版名片式留在 `v1.html`＋`style.css`。直接用瀏覽器打開就能看。
 
 ## 聯絡 Email
 
-`index.html`「聯絡」區目前是占位字「〔接案 Email 待填〕」。開好不含生日數字的接案信箱後，把那個 `<span class="email">` 換成 `<a class="email" href="mailto:新信箱">新信箱</a>`。
+聯絡區已放 rogerlu821201@gmail.com（`index.html` 與 `v1.html` 各一處，換信箱兩處一起改）。
 
 ## 發布前要先處理（12-06 Roger 決定）
 
