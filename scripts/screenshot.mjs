@@ -41,7 +41,7 @@ for (const [name, [width, height]] of Object.entries(sizes)) {
     for (let i = 0; i < 4; i++) {
       for (const open of (i === 1 || i === 2 ? [false, true] : [false])) {
         await ev(`(()=>{const t=document.querySelector('.track');t.style.scrollBehavior='auto';t.scrollTo({left:${i}*t.clientWidth,behavior:'instant'});document.querySelectorAll('.slide').forEach(s=>s.scrollTop=0);document.querySelectorAll('details.more').forEach(d=>d.open=${open});})()`);
-        await sleep(450);
+        await sleep(1400);
         if (open) await ev(`document.querySelectorAll('.slide')[${i}].scrollTop=99999`);
         if (open) await sleep(200);
         const info = await ev(`JSON.stringify({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,cur:document.getElementById('cur').textContent,cardH:document.querySelector('.card').offsetHeight,slideOver:(()=>{const s=document.querySelectorAll('.slide')[${i}];return s.scrollWidth-s.clientWidth})()})`);

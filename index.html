@@ -229,6 +229,12 @@ const dots = slides.map((s, i) => {
   return b;
 });
 
+/* 進場動畫：替內容加 .rv（依序延遲），翻到該頁就加 .in；JS 沒跑到時內容不會被隱藏 */
+const RV = '.work-tag, .slide h2, .intro p, .menu li, .shots figure, .demo-wrap .demo, .more, .tech, .email';
+slides.forEach(s => s.querySelectorAll(RV).forEach((el, k) => { el.classList.add('rv'); el.style.setProperty('--i', Math.min(k, 8)); }));
+document.documentElement.classList.add('js');
+const reveal = i => slides[i].classList.add('in');
+
 let active = -1, pending = null, settledAt = 0, timer;
 const nearest = () => Math.round(track.scrollLeft / track.clientWidth);
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -236,6 +242,7 @@ const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function mark(i) {
   if (i === active) return;
   active = i;
+  reveal(i);
   dots.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
   cur.textContent = i + 1;
 }
